@@ -1,5 +1,6 @@
-pimcore_plugin_admin_toolbar_extension:
-    resource: "@PimcorePluginAdminToolbarExtensionBundle/src/Controller/"
-    type:     annotation
-    prefix:   /
-
+# all routes come from Basilicom\ToolbarExtension\Routing\RouteLoader,
+# only those of the installed admin interfaces (Admin UI Classic and/or Pimcore Studio).
+# The resource needs a name of its own: Symfony 5.4 (Pimcore 10) takes a second "." for a circular import.
+basilicom_toolbar_extension:
+    resource: basilicom_toolbar_extension
+    type: basilicom_toolbar_extension

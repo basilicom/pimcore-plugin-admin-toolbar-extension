@@ -1,0 +1,26 @@
+{
+    "name": "pimcore-plugin-admin-toolbar-extension",
+    "version": "2.0.0",
+    "private": true,
+    "packageManager": "yarn@4.18.1",
+    "engines": {
+        "node": ">=22.18.0"
+    },
+    "description": "Own menu entries in the Pimcore Admin UI Classic and in Pimcore Studio.",
+    "scripts": {
+        "build-studio": "rsbuild build"
+    },
+    "license": "GPL-3.0-or-later",
+    "devDependencies": {
+        "@module-federation/rsbuild-plugin": "^2.9.2",
+        "@rsbuild/core": "^2.2.12",
+        "@rsbuild/plugin-react": "^2.1.1",
+        "typescript": "^6.0.3",
+        "uuid": "^14.0.2"
+    },
+    "dependencies": {
+        "@pimcore/studio-ui-bundle": "^2026.3.1",
+        "react": "18.3.x",
+        "react-dom": "18.3.x"
+    }
+}

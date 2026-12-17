@@ -4,14 +4,14 @@ namespace Basilicom\ToolbarExtension\Controller;
 
 use Basilicom\ToolbarExtension\Service\ConfigReaderService;
 use Pimcore\Controller\FrontendController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
 
+/**
+ * The routes are added by Basilicom\ToolbarExtension\Routing\RouteLoader.
+ */
 class DefaultController extends FrontendController
 {
-    /**
-     * @Route("/admin/basilicom-toolbar-extension/js/pimcore/config.js")
-     */
     public function jsConfig(ConfigReaderService $config): Response
     {
         return new Response(
@@ -24,21 +24,27 @@ class DefaultController extends FrontendController
         );
     }
 
-    /**
-     * @Route("/admin/basilicom-toolbar-extension/css/pimcore/custom_css.css")
-     */
     public function customCss(ConfigReaderService $config): Response
     {
-        return new Response($config->getCustomCss(),
+        return new Response(
+            $config->getCustomCss(),
             Response::HTTP_OK,
             ['Content-Type' => 'text/css']
         );
     }
 
     /**
-     * @Route("/admin/basilicom-toolbar-extension/demo")
+     * The menu entries for Pimcore Studio, below the Studio API prefix and so behind the Studio firewall.
      */
-    public function demo(ConfigReaderService $config): Response
+    public function studioConfig(ConfigReaderService $config): JsonResponse
+    {
+        // the Studio access_control usually covers this already, the menu never goes to anonymous visitors
+        $this->denyAccessUnlessGranted('ROLE_PIMCORE_USER');
+
+        return JsonResponse::fromJsonString($config->getConfigAsJson());
+    }
+
+    public function demo(): Response
     {
         return new Response('It works!');
     }

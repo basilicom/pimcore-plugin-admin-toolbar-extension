@@ -1,0 +1,39 @@
+{
+  "allFiles": [
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/main.23612c0972.js",
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/0.38579c9418.js",
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/remoteEntry.js",
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/async/__federation_expose_default_export.b74434303e.js",
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/mf-stats.json",
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/mf-manifest.json",
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/@mf-types.zip",
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/main.html",
+    "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/@mf-types.d.ts"
+  ],
+  "entries": {
+    "main": {
+      "html": [
+        "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/main.html"
+      ],
+      "initial": {
+        "js": [
+          "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/0.38579c9418.js",
+          "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/main.23612c0972.js"
+        ]
+      }
+    },
+    "pimcore_plugin_admin_toolbar_extension_bundle": {
+      "initial": {
+        "js": [
+          "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/remoteEntry.js"
+        ]
+      },
+      "async": {
+        "js": [
+          "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/async/__federation_expose_default_export.b74434303e.js"
+        ]
+      }
+    }
+  },
+  "integrity": {}
+}

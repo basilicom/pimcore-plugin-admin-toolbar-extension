@@ -17,9 +17,11 @@
         }
     },
     "require": {
-        "php": "^8.0",
-        "pimcore/pimcore": "^10.0 || ^11.0"
+        "php": ">=8.1",
+        "pimcore/pimcore": "^10.6 || ^11.0 || ^12.3.9 || ^2026.1"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": false
+    "suggest": {
+        "pimcore/admin-ui-classic-bundle": "Pimcore 11 and 12: adds the menu entries to the Admin UI Classic (Pimcore 10 brings it along)",
+        "pimcore/studio-ui-bundle": "Pimcore 12 and later: adds the menu entries to Pimcore Studio (^2025.4 on Pimcore 12, ^2026.1 on Pimcore 2026)"
+    }
 }

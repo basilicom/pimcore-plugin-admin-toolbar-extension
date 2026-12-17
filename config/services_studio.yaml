@@ -1,0 +1,10 @@
+# Only loaded with pimcore/studio-ui-bundle (Pimcore 12 and later), see PimcorePluginAdminToolbarExtensionExtension.
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    Basilicom\ToolbarExtension\Webpack\WebpackEntryPointProvider:
+        tags:
+            - { name: pimcore_studio_ui.webpack_entry_point_provider }

@@ -3,7 +3,108 @@ pimcore.registerNS("pimcore.plugin.BasilicomServicesDashboards");
 pimcore.plugin.BasilicomServicesDashboards = Class.create({
 
     initialize: function () {
-        document.addEventListener(pimcore.events.preMenuBuild, this.preMenuBuild.bind(this));
+        if (pimcore.events.preMenuBuild !== undefined) {
+            // Pimcore 11 and 12: the menu is built from a configuration that plugins may extend
+            document.addEventListener(pimcore.events.preMenuBuild, this.preMenuBuild.bind(this));
+        } else {
+            // Pimcore 10: the menus are built already, the entries are added to them afterwards
+            document.addEventListener(pimcore.events.pimcoreReady, this.extendLegacyMenu.bind(this));
+        }
+    },
+
+    /**
+     * Pimcore 10 has no preMenuBuild event. Its menus are Ext.menu.Menu objects of the toolbar, and the
+     * entries of the main toolbar are list items in the sidebar.
+     */
+    extendLegacyMenu: function () {
+        const toolbar = pimcore.globalmanager.get("layout_toolbar");
+        const config = pimcore.basilicomToolbarExtensionConfig;
+
+        if (!toolbar || !config) {
+            return;
+        }
+
+        const existingMenus = {
+            file_menu: toolbar.fileMenu,
+            extras_menu: toolbar.extrasMenu,
+            settings_menu: toolbar.settingsMenu
+        };
+
+        for (let configKey in existingMenus) {
+            // a menu the perspective hides does not exist
+            if (existingMenus[configKey] && Object.keys(config[configKey] || {}).length > 0) {
+                existingMenus[configKey].add(this.processNestedMenuItems(config[configKey]));
+            }
+        }
+
+        const navigation = Ext.get("pimcore_navigation");
+        const anchor = document.getElementById("pimcore_menu_maintenance");
+        if (!navigation || !anchor) {
+            return;
+        }
+
+        for (let menuEntry in config.main_toolbar || {}) {
+            this.addLegacyToolbarItem(anchor, menuEntry, config.main_toolbar[menuEntry]);
+        }
+
+        pimcore.helpers.initMenuTooltips();
+    },
+
+    addLegacyToolbarItem: function (anchor, menuEntry, firstLevelNav) {
+        const item = document.createElement("li");
+        item.id = "pimcore_menu_basilicom_navigation_extension_" + menuEntry;
+        item.className = "pimcore_menu_item";
+        item.setAttribute("data-menu-tooltip", t(firstLevelNav.label));
+
+        // the icon classes of Pimcore set a background image
+        const icon = document.createElement("span");
+        icon.className = firstLevelNav.iconCls || "";
+        icon.style.cssText = "position:absolute;top:12px;left:18px;width:24px;height:24px;"
+            + "background-size:24px 24px;background-position:center;background-repeat:no-repeat;pointer-events:none;";
+        item.appendChild(icon);
+
+        anchor.parentNode.insertBefore(item, anchor);
+
+        const el = Ext.get(item);
+        const menuItems = this.processNestedMenuItems(firstLevelNav.menu || {});
+
+        if (menuItems.length <= 0) {
+            el.on("mousedown", function () {
+                this.openService({
+                    handlerData: Ext.apply({}, firstLevelNav, {key: menuEntry})
+                });
+            }.bind(this));
+
+            return;
+        }
+
+        const menu = new Ext.menu.Menu({
+            items: menuItems,
+            shadow: false,
+            cls: "pimcore_navigation_flyout"
+        });
+
+        const showMenu = function () {
+            const offsets = el.getOffsetsTo(Ext.getBody());
+            offsets[0] = 60;
+            menu.showAt(offsets);
+        };
+
+        el.on("mousedown", function (e) {
+            e.stopEvent();
+            if (menu.hidden) {
+                showMenu();
+            } else {
+                menu.hide();
+            }
+        });
+
+        // like the menus of Pimcore: once one is open, moving over another one opens that instead
+        el.on("mouseenter", function () {
+            if (Ext.menu.MenuMgr.hideAll()) {
+                showMenu();
+            }
+        });
     },
 
     preMenuBuild: function (e) {
@@ -52,7 +153,7 @@ pimcore.plugin.BasilicomServicesDashboards = Class.create({
             }
 
             pimcoreMenu['basilicom_navigation_extension_' + menuEntry] = {
-                label: t('myBundleLabel'),
+                label: t(firstLevelNav.label),
                 iconCls: firstLevelNav.iconCls,
                 items: menuItems,
                 shadow: false,
@@ -107,7 +208,7 @@ pimcore.plugin.BasilicomServicesDashboards = Class.create({
         if (data.new_window) {
             window.open(data.url);
         } else {
-            pimcore.helpers.openGenericIframeWindow('BasilicomServicesDashboards_' + data.key, data.url, data.icon, data.label);
+            pimcore.helpers.openGenericIframeWindow('BasilicomServicesDashboards_' + data.key, data.url, data.iconCls, data.label);
         }
     }
 });

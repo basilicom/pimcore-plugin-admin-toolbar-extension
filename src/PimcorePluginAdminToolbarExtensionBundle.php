@@ -3,39 +3,16 @@
 namespace Basilicom\ToolbarExtension;
 
 use Pimcore\Extension\Bundle\AbstractPimcoreBundle;
-use Pimcore\Extension\Bundle\PimcoreBundleAdminClassicInterface;
-use Pimcore\Extension\Bundle\Traits\BundleAdminClassicTrait;
 
-class PimcorePluginAdminToolbarExtensionBundle extends AbstractPimcoreBundle implements PimcoreBundleAdminClassicInterface
+/**
+ * The Admin UI Classic assets are added by AdminClassicAssetsListener, the Studio plugin by the
+ * WebpackEntryPointProvider. So the class needs no interface that only some Pimcore versions know
+ * (PimcoreBundleAdminClassicInterface exists in Pimcore 11 and 12, neither in 10 nor in 2026).
+ */
+class PimcorePluginAdminToolbarExtensionBundle extends AbstractPimcoreBundle
 {
-    use BundleAdminClassicTrait;
-
-    /**
-     * @return string
-     */
     public function getPath(): string
     {
         return \dirname(__DIR__);
-    }
-
-    /**
-     * @return string[]
-     */
-    public function getJsPaths(): array
-    {
-        return [
-            '/admin/basilicom-toolbar-extension/js/pimcore/config.js',
-            '/bundles/pimcorepluginadmintoolbarextension/js/pimcore/startup.js'
-        ];
-    }
-
-    /**
-     * @return string[]
-     */
-    public function getCssPaths(): array
-    {
-        return [
-            '/admin/basilicom-toolbar-extension/css/pimcore/custom_css.css'
-        ];
     }
 }

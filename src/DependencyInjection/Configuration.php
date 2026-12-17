@@ -47,6 +47,7 @@ class Configuration implements ConfigurationInterface
                             ->scalarNode('label')->isRequired()->end()
                             ->scalarNode('url')->defaultValue(null)->end()
                             ->scalarNode('iconCls')->defaultValue('pimcore_nav_icon_server_info')->end()
+                            ->scalarNode('studio_icon')->info('Pimcore Studio icon name or path to an SVG, e.g. info-circle')->defaultValue(null)->end()
                             ->booleanNode('new_window')->defaultValue(false)->end()
 
                             ->arrayNode('menu')
@@ -56,6 +57,7 @@ class Configuration implements ConfigurationInterface
                                         ->scalarNode('label')->isRequired()->end()
                                         ->scalarNode('url')->end()
                                         ->scalarNode('iconCls')->defaultValue('pimcore_nav_icon_server_info')->end()
+                                        ->scalarNode('studio_icon')->info('Pimcore Studio icon name or path to an SVG, e.g. info-circle')->defaultValue(null)->end()
                                         ->booleanNode('new_window')->defaultValue(false)->end()
 
                                         ->arrayNode('menu')
@@ -65,6 +67,7 @@ class Configuration implements ConfigurationInterface
                                                     ->scalarNode('label')->isRequired()->end()
                                                     ->scalarNode('url')->end()
                                                     ->scalarNode('iconCls')->defaultValue('pimcore_nav_icon_server_info')->end()
+                                                    ->scalarNode('studio_icon')->info('Pimcore Studio icon name or path to an SVG, e.g. info-circle')->defaultValue(null)->end()
                                                     ->booleanNode('new_window')->defaultValue(false)->end()
                                                 ->end()
                                             ->end()

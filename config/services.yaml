@@ -16,7 +16,14 @@ services:
         public: true
         tags: ['controller.service_arguments']
 
-
     Basilicom\ToolbarExtension\Service\ConfigReaderService:
         arguments:
             $config: '%basilicom_toolbar_extension.config%'
+
+    Basilicom\ToolbarExtension\Routing\RouteLoader:
+        arguments:
+            $bundles: '%kernel.bundles%'
+        tags: ['routing.loader']
+
+    # only called where the Admin UI Classic is installed
+    Basilicom\ToolbarExtension\EventListener\AdminClassicAssetsListener: ~

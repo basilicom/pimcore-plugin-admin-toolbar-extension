@@ -1,0 +1,24 @@
+{
+  "entrypoints": {
+    "main": {
+      "js": [
+        "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/0.38579c9418.js",
+        "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/main.23612c0972.js"
+      ],
+      "css": []
+    },
+    "pimcore_plugin_admin_toolbar_extension_bundle": {
+      "js": [
+        "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/async/__federation_expose_default_export.b74434303e.js",
+        "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/static/js/remoteEntry.js"
+      ],
+      "css": []
+    },
+    "exposeRemote": {
+      "js": [
+        "/bundles/pimcorepluginadmintoolbarextension/studio/build/aae9e841-8663-424b-b8da-4f2b3f4b285e/exposeRemote.js"
+      ],
+      "css": []
+    }
+  }
+}

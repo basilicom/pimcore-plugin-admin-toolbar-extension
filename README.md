@@ -11,7 +11,7 @@ It works with the Admin UI Classic (Pimcore 10, 11 and 12) and with Pimcore Stud
 
 | Bundle Version | PHP  | Pimcore                               | Admin UI                                   |
 |----------------|------|---------------------------------------|--------------------------------------------|
-| 2.0.0          | 8.1+ | ^10.6, ^11.0, ^12.3.9, ^2026.1        | Admin UI Classic (10, 11, 12), Studio (12, 2026) |
+| 1.1.0          | 8.1+ | ^10.6, ^11.0, ^12.3.9, ^2026.1        | Admin UI Classic (10, 11, 12), Studio (12, 2026) |
 | 1.0.1          | ^8.3 | ^11.0                                 | Admin UI Classic                           |
 
 ## Installation
